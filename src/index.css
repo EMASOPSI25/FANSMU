@@ -1,0 +1,190 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary: 168 85% 52%;
+  --primary-foreground: 0 0% 98%;
+  --secondary: 210 40% 98%;
+  --secondary-foreground: 222.2 84% 4.9%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215.4 16.3% 46.9%;
+  --accent: 210 40% 96%;
+  --accent-foreground: 222.2 84% 4.9%;
+  --destructive: 0 84.2% 60.2%;
+  --destructive-foreground: 210 40% 98%;
+  --border: 214.3 31.8% 91.4%;
+  --input: 214.3 31.8% 91.4%;
+  --ring: 168 85% 52%;
+  --background: 0 0% 100%;
+  --foreground: 222.2 84% 4.9%;
+  --card: 0 0% 100%;
+  --card-foreground: 222.2 84% 4.9%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222.2 84% 4.9%;
+  --radius: 0.5rem;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  transition: background-color 0.5s ease, color 0.5s ease;
+}
+
+.theme-light {
+  @apply bg-gradient-to-br from-emerald-50 via-teal-50 to-cyan-50 text-slate-800;
+}
+
+.theme-dark {
+  @apply bg-gradient-to-br from-slate-900 via-gray-900 to-black text-slate-200;
+}
+
+.theme-dark .gradient-text {
+  @apply bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent;
+}
+
+.theme-dark .text-slate-600 {
+  @apply text-slate-400;
+}
+
+/* This rule was causing a circular dependency and has been removed. */
+/* .theme-dark .text-slate-500 {
+  @apply text-slate-500;
+} */
+
+.theme-dark .glass-card {
+  @apply bg-slate-800/70 backdrop-blur-sm border border-slate-700/50 shadow-xl;
+}
+
+.theme-dark .chat-bubble.bot {
+  @apply bg-slate-800 border border-slate-700 text-slate-300;
+}
+
+.theme-dark .mood-card.selected {
+  @apply border-teal-500 bg-teal-900/50;
+}
+
+.theme-dark .mood-card {
+  @apply bg-slate-800 hover:bg-slate-700;
+}
+
+.theme-dark .resource-card {
+  @apply bg-gradient-to-br from-slate-800 to-slate-900/50 border-slate-700;
+}
+
+.theme-dark input {
+  @apply bg-slate-800 border-slate-700 text-white placeholder:text-slate-500 focus:ring-teal-500;
+}
+
+.theme-dark .button-outline {
+  @apply border-slate-600 hover:bg-slate-800;
+}
+
+.chat-bubble {
+  @apply rounded-2xl px-4 py-3 max-w-xs shadow-sm;
+}
+
+.chat-bubble.user {
+  @apply bg-gradient-to-r from-teal-500 to-emerald-500 text-white ml-auto;
+}
+
+.chat-bubble.bot {
+  @apply bg-white border border-slate-200 text-slate-700;
+}
+
+.typing-indicator {
+  @apply flex space-x-1;
+}
+
+.typing-dot {
+  @apply w-2 h-2 bg-slate-400 rounded-full animate-pulse;
+  animation-delay: 0s;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+.glass-card {
+  @apply bg-white/70 backdrop-blur-sm border border-white/20 shadow-xl transition-colors duration-500;
+}
+
+.gradient-text {
+  @apply bg-gradient-to-r from-teal-600 to-emerald-600 bg-clip-text text-transparent;
+}
+
+.pulse-ring {
+  @apply absolute inset-0 rounded-full border-2 border-teal-400 animate-ping;
+}
+
+.floating-animation {
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+.slide-up {
+  animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.mood-card {
+  @apply p-4 rounded-xl border-2 border-transparent transition-all duration-200 cursor-pointer hover:scale-105;
+}
+
+.mood-card.selected {
+  @apply border-teal-400 bg-teal-50;
+}
+
+.resource-card {
+  @apply p-6 rounded-xl bg-gradient-to-br from-white to-slate-50 border border-slate-200 hover:shadow-lg transition-all duration-300 cursor-pointer hover:scale-105;
+}
+
+.emergency-button {
+  @apply bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105;
+}
+
+.breathing-circle {
+  @apply w-32 h-32 rounded-full bg-gradient-to-r from-teal-400 to-emerald-400 flex items-center justify-center text-white font-semibold;
+  animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.star {
+  position: absolute;
+  background-color: white;
+  border-radius: 50%;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(100vh);
+    opacity: 0;
+  }
+}
