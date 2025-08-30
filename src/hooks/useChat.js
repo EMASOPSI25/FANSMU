@@ -30,54 +30,59 @@ export const useChat = (speak, logInteraction, onApiError) => {
   const sendMessage = useCallback(async (text, currentMood) => {
     if (!text.trim()) return;
 
-    // Don't show internal commands to the user, but log them
+    const userMessage = {
+      id: Date.now(),
+      text,
+      sender: 'user',
+      timestamp: new Date()
+    };
+
+    // Simpan pesan user
+    setMessages(prev => [...prev, userMessage]);
+
+    // Jangan tampilkan internal command ke UI, tapi tetap log
     if (!text.startsWith('[')) {
-        const userMessage = addMessage(text, 'user');
-        logInteraction(userMessage);
+      logInteraction(userMessage);
     } else {
-        logInteraction({
-            id: Date.now(),
-            text: text,
-            sender: 'internal_command',
-            timestamp: new Date()
-        });
+      logInteraction({ ...userMessage, sender: 'internal_command' });
     }
-    
+
     setIsTyping(true);
 
     try {
-        const { text: botResponseText, pfaCategory } = await generateBotResponse(text, currentMood, messages);
-        
-        const botMessage = {
-            id: Date.now(),
-            text: botResponseText,
-            sender: 'bot',
-            timestamp: new Date(),
-            pfaCategory
-        };
+      // Pakai versi terbaru dari state
+      const botResponse = await generateBotResponse(text, currentMood, [...messages, userMessage]);
+      const { text: botResponseText, pfaCategory } = botResponse;
 
-        addMessage(botMessage, 'bot');
-        logInteraction(botMessage);
+      const botMessage = {
+        id: Date.now(),
+        text: botResponseText,
+        sender: 'bot',
+        timestamp: new Date(),
+        pfaCategory
+      };
 
-        speak(botResponseText);
+      setMessages(prev => [...prev, botMessage]);
+      logInteraction(botMessage);
+      speak(botResponseText);
     } catch (error) {
-        console.error("Error getting bot response:", error);
-        if(onApiError) {
-          onApiError(error);
-        }
-        const errorMessage = {
-            id: Date.now(),
-            text: "Maaf, sepertinya saya sedang mengalami sedikit gangguan. Bisakah kita coba lagi beberapa saat nanti?",
-            sender: 'bot',
-            timestamp: new Date(),
-            pfaCategory: PFA.LINK
-        };
-        addMessage(errorMessage, 'bot');
-        logInteraction(errorMessage);
+      console.error("Error getting bot response:", error);
+      if (onApiError) onApiError(error);
+
+      const errorMessage = {
+        id: Date.now(),
+        text: "Maaf, sepertinya saya sedang mengalami sedikit gangguan. Bisakah kita coba lagi beberapa saat nanti?",
+        sender: 'bot',
+        timestamp: new Date(),
+        pfaCategory: PFA.LINK
+      };
+
+      setMessages(prev => [...prev, errorMessage]);
+      logInteraction(errorMessage);
     } finally {
-        setIsTyping(false);
+      setIsTyping(false);
     }
-  }, [addMessage, speak, logInteraction, messages, onApiError]);
+  }, [speak, logInteraction, onApiError, messages]);
 
   return { messages, isTyping, sendMessage, addMessage };
 };
